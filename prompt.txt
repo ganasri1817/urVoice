@@ -1,0 +1,1253 @@
+# PROJECT NAME: urVoice
+## AI-Powered Voice Business Management System
+
+Build a complete, professional, full-stack web application called **urVoice**.
+
+Tagline: Your Business, Just a Voice Away.
+
+The application helps small business owners manage their entire business using an AI-powered voice assistant and a visual business management dashboard.
+
+The application must have five main functional pages, authentication, settings, one common database, and a shared backend.
+
+I have uploaded five UI reference screenshots:
+
+1. Dashboard
+2. JARVIS Voice Assistant
+3. Customer Management
+4. Inventory Management
+5. Sales & Reports
+
+Use these five screenshots as the exact design references.
+
+The JARVIS Voice Assistant screenshot is the MASTER UI THEME REFERENCE for the entire application.
+
+IMPORTANT:
+Do not build five separate-looking websites. Build ONE connected application with five pages sharing the same design system, navigation, authentication, database and backend.
+
+The UI should closely follow the uploaded references while maintaining functional and responsive components.
+
+==================================================
+1. TECHNOLOGY STACK
+==================================================
+
+FRONTEND:
+- HTML5
+- CSS3
+- JavaScript
+- Chart.js
+- Font Awesome
+
+BACKEND:
+- Node.js
+- Express.js
+- REST APIs
+
+DATABASE:
+- SQLite
+- Persistent database storage
+- Foreign key relationships
+- Proper database transactions
+
+AUTHENTICATION:
+- Username and password
+- bcrypt password hashing
+- Session-based authentication
+- Protected routes
+
+VOICE:
+- Web Speech API
+- SpeechRecognition
+- SpeechSynthesis
+- Optional external AI API integration
+
+Use modular and reusable code.
+
+==================================================
+2. PROJECT STRUCTURE
+==================================================
+
+urVoice/
+│
+├── frontend/
+│   ├── index.html
+│   ├── dashboard.html
+│   ├── voice-assistant.html
+│   ├── customers.html
+│   ├── inventory.html
+│   ├── sales.html
+│   ├── settings.html
+│   │
+│   ├── css/
+│   │   ├── style.css
+│   │   ├── dashboard.css
+│   │   ├── voice.css
+│   │   ├── customers.css
+│   │   ├── inventory.css
+│   │   ├── sales.css
+│   │   └── settings.css
+│   │
+│   └── js/
+│       ├── api.js
+│       ├── auth.js
+│       ├── common.js
+│       ├── dashboard.js
+│       ├── voice-assistant.js
+│       ├── customers.js
+│       ├── inventory.js
+│       ├── sales.js
+│       └── settings.js
+│
+├── backend/
+│   ├── server.js
+│   ├── routes/
+│   ├── controllers/
+│   ├── middleware/
+│   └── services/
+│
+├── database/
+│   ├── schema.sql
+│   └── database.js
+│
+├── Dockerfile
+├── docker-compose.yml
+├── .env.example
+├── .gitignore
+└── README.md
+
+Keep the project organised and ensure all pages are served through the Express backend.
+
+==================================================
+3. COMMON UI THEME – VERY IMPORTANT
+==================================================
+
+Use the uploaded JARVIS Voice Assistant screenshot as the master design reference.
+
+All five main pages must have exactly the same:
+
+- Sidebar
+- Sidebar width
+- Logo placement
+- Navigation icons
+- Top navigation
+- Font family
+- Background colours
+- Active menu style
+- Card styling
+- Border radius
+- Shadows
+- Spacing
+- Typography
+
+COLOUR PALETTE:
+
+Primary dark green: #103D2B
+Sidebar background: #102D22
+Active bright green: #75D94B
+Secondary green: #B9E99C
+Light green: #F0F8E9
+Main background: #FAF9F3
+Card background: #FFFFFF
+Primary text: #17251F
+Secondary text: #68756C
+
+SIDEBAR:
+
+Create a reusable sidebar with:
+
+- urVoice logo and green sound-wave icon
+- Dashboard
+- Voice Assistant
+- Customers
+- Inventory
+- Sales & Reports
+
+Below the navigation:
+
+- Business profile
+- Business owner name
+- Settings
+- Vendor Store navigation entry
+- Logout
+
+The selected page must have the same bright-green active navigation background as the reference images.
+
+TOP NAVIGATION:
+
+Create a reusable top navigation containing:
+
+- Home icon
+- Workspace breadcrumb
+- Current page name
+- Current date
+- Notification bell
+- Notification count
+- User profile avatar
+- Dropdown menu
+
+Use the same layout and styling on all five pages.
+
+DESIGN STYLE:
+
+- Professional SaaS dashboard
+- Modern business management interface
+- Dark green and light green combination
+- Rounded white cards
+- Soft shadows
+- Green gradient decorations
+- Clean charts
+- Professional typography
+- Responsive layouts
+- Smooth hover effects
+- Consistent spacing
+
+Do not randomly change the design between pages.
+
+==================================================
+4. LOGIN AND REGISTRATION
+==================================================
+
+Create a professional authentication page.
+
+REGISTRATION:
+
+Fields:
+
+- Business Owner Name
+- Business Name
+- Username
+- Password
+- Confirm Password
+- Voice Assistant Name
+
+Allow the user to choose their own assistant name.
+
+Examples:
+Jarvis, Friday, Alex, Nova.
+
+Save the selected assistant name in the database.
+
+LOGIN:
+
+- Username
+- Password
+- Login button
+- Registration link
+- Password visibility toggle
+
+After login:
+
+- Redirect to Dashboard.
+- Display the owner's name.
+- Display the business name.
+- Display the selected assistant name.
+- Load that user's business records.
+
+Every business owner's data must remain separate.
+
+Use bcrypt password hashing, secure sessions, input validation and protected routes.
+
+==================================================
+5. PAGE ONE – DASHBOARD
+==================================================
+
+File: dashboard.html
+
+Recreate the first uploaded screenshot as closely as possible.
+
+HEADER:
+
+- Good morning / Good afternoon greeting.
+- Logged-in owner's name.
+- Business overview subtitle.
+- Voice assistant status section.
+
+STATISTICS CARDS:
+
+1. Today's Sales
+2. Expenses
+3. Customer Credit
+4. Products in Stock
+
+Each card must fetch its value from the database.
+
+SALES OVERVIEW:
+
+- Weekly sales bar chart.
+- Monday to Sunday.
+- Dynamic values.
+- Date range dropdown.
+- Chart.js.
+
+LOW STOCK ALERTS:
+
+Display:
+- Product name
+- Available quantity
+- Low-stock status
+- View All option
+
+RECENT TRANSACTIONS:
+
+Display:
+- Customer name
+- Transaction type
+- Amount
+- Time
+- View All
+
+VOICE ASSISTANT SECTION:
+
+Create the bottom voice assistant card from the reference.
+
+Include:
+- Microphone button
+- Assistant name
+- Voice waveform
+- Example voice command
+- Start speaking button
+
+Allow voice interaction directly from the dashboard.
+
+All dashboard statistics must be calculated from database records.
+
+==================================================
+6. PAGE TWO – VOICE ASSISTANT
+==================================================
+
+File: voice-assistant.html
+
+This is the most important page.
+
+Recreate the second uploaded screenshot.
+
+DYNAMIC ASSISTANT NAME:
+
+Replace JARVIS with the name selected during registration.
+
+If the user selected Jarvis, show JARVIS.
+
+If the user selected Friday, show FRIDAY.
+
+If the user selected Alex, show ALEX.
+
+Never hardcode the assistant name.
+
+DESIGN COMPONENTS:
+
+- Large assistant name.
+- Your AI Voice Assistant subtitle.
+- Tamil, English and Hindi description.
+- Friendly animated robot illustration.
+- Large circular microphone button.
+- Listening status.
+- Language dropdown.
+- You Said card.
+- Assistant Response card.
+- Quick Voice Commands.
+- Bottom assistant status banner.
+
+VOICE FUNCTIONALITY:
+
+Use browser Web Speech API.
+
+Process:
+
+1. User clicks the microphone.
+2. Assistant starts listening.
+3. Recognised speech appears automatically.
+4. The command is interpreted.
+5. Backend receives the command.
+6. Backend retrieves or updates database records.
+7. Assistant displays the actual result.
+8. Assistant speaks the response.
+
+Do not ask for confirmation for every recognised sentence.
+
+Require confirmation only for destructive or sensitive operations, such as deleting records.
+
+SUPPORTED LANGUAGES:
+
+- Tamil
+- English
+- Hindi
+
+Support Tamil-English mixed speech as far as the browser recognition engine allows.
+
+VOICE COMMANDS:
+
+CUSTOMERS:
+
+- Add customer Ravi.
+- Show all customers.
+- How much does Meena owe?
+- Ravi ku 500 rupees credit add pannu.
+- Record 2000 rupees repayment from Ravi.
+- Show pending customers.
+
+INVENTORY:
+
+- Show low stock products.
+- Which products are running low?
+- Increase rice stock by 10.
+- Decrease sugar stock by 5.
+- Update cooking oil stock to 20.
+- Show total products.
+
+SALES:
+
+- Show today's sales.
+- Record a sale of 500 rupees.
+- Show monthly sales.
+- Show total revenue.
+
+EXPENSES:
+
+- Show today's expenses.
+- Add an expense of 500 rupees.
+- Show monthly expenses.
+
+REPORTS:
+
+- Show profit report.
+- Show this week's sales.
+- Show monthly report.
+- Export sales report.
+
+DASHBOARD:
+
+- Show business overview.
+- Show customer credit.
+- Show stock alerts.
+- Show today's profit.
+
+DATABASE INTEGRATION:
+
+The assistant must access the same APIs and database used by all other pages.
+
+If stock increases through voice, inventory must show the new quantity.
+
+If customer credit changes through voice, customer management and dashboard must show the updated balance.
+
+If a sale is recorded through voice, sales, dashboard and inventory must reflect it correctly.
+
+NO API KEY MODE:
+
+The application must work without external AI API keys.
+
+Implement two modes:
+
+MODE 1: BUILT-IN MODE
+
+- Web Speech API.
+- JavaScript command processor.
+- Backend command interpretation.
+- Database retrieval.
+- Predefined business command execution.
+- Database-generated responses.
+
+MODE 2: OPTIONAL AI MODE
+
+- Optional external AI API integration.
+- Environment-variable-based API keys.
+- Never expose API secrets in frontend code.
+- Use AI for flexible natural-language interpretation.
+
+If the external API key is missing, continue working in built-in mode.
+
+Do not display fake responses or claim successful execution without backend confirmation.
+
+If speech recognition is unavailable, provide a text command input.
+
+==================================================
+7. PAGE THREE – CUSTOMER MANAGEMENT
+==================================================
+
+File: customers.html
+
+Recreate the third uploaded screenshot.
+
+HEADER:
+
+Title: Customer Management
+
+Subtitle: Know every customer. Track every rupee.
+
+VOICE ACCESS CARD:
+
+- Microphone icon
+- Sound waveform
+- Listening Ready status
+- Example commands
+
+STATISTICS:
+
+1. Total Customers
+2. Credit Outstanding
+3. Collected This Month
+4. Customers With Pending Balance
+
+All values must come from the database.
+
+CUSTOMER LEDGER:
+
+Create a functional table with:
+
+- Customer
+- Phone
+- Credit Limit
+- Outstanding
+- Last Payment
+- Status
+- Actions
+
+FUNCTIONALITY:
+
+- Search customers.
+- Add customer.
+- View customer details.
+- Edit customer.
+- Delete customer.
+- View payment history.
+- Filter by payment status.
+
+ADD CUSTOMER FORM:
+
+- Customer Name
+- Phone Number
+- Address
+- Credit Limit
+- Initial Outstanding Balance
+
+REP​AYMENT ACTIVITY:
+
+Display:
+- Customer name
+- Payment amount
+- Date
+- Time
+
+CREDIT AT A GLANCE:
+
+Create a chart with:
+- Credit Given
+- Credit Collected
+
+VOICE ACTIVITY:
+
+Display recent voice actions.
+
+Examples:
+- Added customer Ravi Traders.
+- Recorded repayment of ₹2,000.
+- Shown pending customers.
+- Updated customer credit.
+
+All customer data and payment activity must come from the database.
+
+==================================================
+8. PAGE FOUR – INVENTORY MANAGEMENT
+==================================================
+
+File: inventory.html
+
+Recreate the fourth uploaded screenshot as closely as possible.
+
+Use the same master theme, sidebar and top navigation.
+
+HEADER:
+
+Title: Inventory Management
+
+Subtitle: Manage your products, stock and prices with ease.
+
+TOP VOICE ASSISTANT CARD:
+
+Display:
+- Microphone button
+- Sound-wave animation
+- Assistant status
+- Example commands
+- Online status
+
+Example commands:
+
+- Add a product laptop.
+- Show low-stock items.
+- Update price to ₹999.
+
+STATISTICS CARDS:
+
+1. Total Products
+2. In Stock
+3. Low Stock
+4. Total Stock Value
+
+All values must be dynamically calculated from the inventory database.
+
+STOCK OVERVIEW:
+
+Create a Chart.js bar chart.
+
+Categories:
+- Electronics
+- Home & Living
+- Fashion
+- Groceries
+- Others
+
+Show:
+- In Stock
+- Out of Stock
+
+Include a date or period filter where appropriate.
+
+LOW STOCK ALERTS:
+
+Display:
+- Product image or icon
+- Product name
+- Available quantity
+- Low-stock indicator
+- Restock button
+
+The low-stock list must be generated using each product's configured low-stock threshold.
+
+PRODUCT INVENTORY:
+
+Create a functional inventory table.
+
+Columns:
+
+- Product
+- Category
+- Price
+- Available Stock
+- Status
+- Action
+
+FUNCTIONAL FEATURES:
+
+- Search products.
+- Add product.
+- Edit product.
+- Delete product.
+- Update price.
+- Increase stock.
+- Decrease stock.
+- Restock products.
+- Filter by category.
+- Filter by stock status.
+
+ADD PRODUCT FORM:
+
+- Product Name
+- Category
+- Product Description
+- Selling Price
+- Purchase Price
+- Available Quantity
+- Low Stock Threshold
+- Product Image (optional)
+
+EDIT PRODUCT:
+
+Allow editing:
+- Product name
+- Category
+- Price
+- Available stock
+- Low-stock threshold
+
+STOCK VALIDATION:
+
+- Do not allow negative stock.
+- Do not allow invalid prices.
+- Check stock availability before recording a sale.
+- Automatically update stock after a sale.
+- Generate low-stock alerts automatically.
+
+AI CHANGE LOG:
+
+Recreate the dark green AI Change Log card shown in the screenshot.
+
+Display:
+- Added product Laptop.
+- Updated stock for Headphones.
+- Updated price for Water Bottle.
+- Removed product Old Charger.
+
+Each event must be stored in the database and displayed with the actual timestamp.
+
+The voice assistant must be able to perform inventory operations through the same backend APIs.
+
+==================================================
+9. PAGE FIVE – SALES & REPORTS
+==================================================
+
+File: sales.html
+
+Recreate the fifth uploaded screenshot as closely as possible.
+
+Use the same sidebar, top navigation and master theme.
+
+HEADER:
+
+Title: Sales & Reports
+
+Subtitle: Track your sales, expenses and view detailed reports.
+
+VOICE ASSISTANT CARD:
+
+Display:
+- Microphone
+- Waveform
+- Assistant name
+- Listening status
+- Example voice commands
+
+Example:
+- Record a sale for ₹5,000.
+- Add expense for rent.
+- Show monthly sales.
+- Show profit report.
+- Export report.
+
+STATISTICS CARDS:
+
+1. Today's Sales
+2. Today's Expenses
+3. Monthly Sales
+4. Estimated Profit
+
+All values must come from actual sales and expense records.
+
+SALES OVERVIEW:
+
+Create a Chart.js grouped bar chart.
+
+Show:
+- Monday to Sunday
+- Sales
+- Expenses
+
+Include a period selector:
+- This Week
+- This Month
+- Last Month
+- Custom Date Range
+
+QUICK ACTIONS:
+
+Create four functional cards:
+
+1. Record Sale
+2. Record Expense
+3. View Reports
+4. Export Report
+
+RECORD SALE FORM:
+
+- Product
+- Quantity
+- Unit Price
+- Customer (optional)
+- Payment Method
+- Sale Date
+- Total Amount
+
+Calculate total amount automatically.
+
+Validate available stock before confirming the sale.
+
+After successful sale:
+- Create sale record.
+- Create sale items.
+- Reduce inventory quantity.
+- Update customer outstanding balance if the sale is on credit.
+- Create transaction record.
+- Update dashboard statistics.
+
+RECORD EXPENSE FORM:
+
+- Expense Category
+- Description
+- Amount
+- Date
+- Payment Method
+
+Store the expense in the database.
+
+SALES SUMMARY:
+
+Create a donut chart showing:
+- Online Sales
+- In-Store Sales
+
+If channel information is unavailable, allow the user to select the channel when recording a sale. Do not invent sales channel percentages.
+
+RECENT TRANSACTIONS:
+
+Columns:
+- Date & Time
+- Type
+- Amount
+- Description
+- Action
+
+Display actual sales and expense records.
+
+REPORTS:
+
+Create functional reports for:
+
+- Daily Sales Report
+- Weekly Sales Report
+- Monthly Sales Report
+- Yearly Sales Report
+- Expense Report
+- Profit Report
+- Product-wise Sales Report
+
+EXPORT REPORT:
+
+Support:
+- PDF
+- Excel
+
+Allow users to choose date ranges before exporting.
+
+AI CHANGE LOG:
+
+Create a dark green change log card similar to the reference.
+
+Display:
+- Recorded sale of ₹5,000.
+- Added expense for ₹1,000.
+- Updated monthly report.
+- Exported sales report.
+
+Only show actual application events.
+
+PROFIT CALCULATION:
+
+Use a clearly defined calculation based on recorded sales, product cost and recorded expenses.
+
+Do not label gross sales minus expenses as net profit if cost of goods sold has not been deducted.
+
+==================================================
+10. SETTINGS PAGE
+==================================================
+
+File: settings.html
+
+Create a professional Settings page that follows the same urVoice design.
+
+The Settings page must contain the following sections.
+
+A. PROFILE SETTINGS
+
+- Owner Name
+- Username
+- Profile Image
+- Email (optional)
+- Phone Number (optional)
+- Save Changes
+
+B. BUSINESS SETTINGS
+
+- Business Name
+- Business Category
+- Business Address
+- Business Phone
+- Currency
+- Business Information
+
+Default currency: INR (₹).
+
+C. VOICE ASSISTANT SETTINGS
+
+- Assistant Name
+- Assistant Language
+- Voice Output On/Off
+- Speech Speed
+- Microphone Permission Status
+- Default Language
+
+Allow users to change their assistant name at any time.
+
+The changed name must automatically update on all pages.
+
+D. APPEARANCE SETTINGS
+
+- Light Theme
+- Dark Theme (optional)
+- Default Green Theme
+- Sidebar appearance
+
+Keep the default appearance identical to the uploaded reference screenshots.
+
+E. NOTIFICATION SETTINGS
+
+- Low Stock Alerts
+- Customer Pending Balance Alerts
+- Sales Notifications
+- Expense Notifications
+- Voice Operation Notifications
+
+F. INVENTORY SETTINGS
+
+- Default Low Stock Threshold
+- Stock Alert Preferences
+- Stock Update Preferences
+
+Allow individual products to have their own threshold as well.
+
+G. SECURITY SETTINGS
+
+- Change Password
+- Current Password
+- New Password
+- Confirm New Password
+- Logout from Account
+
+H. AI API SETTINGS
+
+- External AI API configuration status
+- API Key setup instructions
+- Built-in Mode status
+- Optional AI Mode status
+
+Never display or expose stored API secrets.
+
+Do not require an API key for the application to work.
+
+I. DATA MANAGEMENT
+
+- Database backup
+- Export business data
+- Account information
+
+Do not allow users to access another business owner's data.
+
+All settings must be saved and retrieved from the database or appropriate persistent preferences.
+
+==================================================
+11. DATABASE DESIGN AND DATA CONSISTENCY
+==================================================
+
+Use one shared database for the entire application.
+
+Create these tables:
+
+1. users
+2. businesses
+3. customers
+4. products
+5. sales
+6. sale_items
+7. expenses
+8. payments
+9. transactions
+10. voice_activity
+11. inventory_logs
+12. notifications
+13. settings
+
+Use:
+- Primary keys
+- Foreign keys
+- Proper indexes
+- Timestamps
+- Data validation
+- User/business ownership relationships
+
+Every business record must belong to the correct authenticated business.
+
+DATA CONSISTENCY EXAMPLE 1:
+
+If the voice assistant increases rice stock from 10 to 20:
+
+- Inventory page must show 20.
+- Dashboard stock statistics must update.
+- Low-stock alerts must recalculate.
+- Inventory logs must record the change.
+- Voice activity must record the action.
+
+DATA CONSISTENCY EXAMPLE 2:
+
+If Ravi pays ₹500:
+
+- Customer outstanding balance decreases by ₹500.
+- Payment history records ₹500.
+- Customer statistics update.
+- Dashboard customer credit updates.
+- Recent transactions update.
+- Voice activity records the operation if initiated by voice.
+
+DATA CONSISTENCY EXAMPLE 3:
+
+If a sale of ₹1,000 is recorded:
+
+- Sales database updates.
+- Inventory quantity decreases.
+- Dashboard today's sales updates.
+- Monthly sales updates.
+- Customer balance updates if the sale is on credit.
+- Recent transactions display the sale.
+
+Use database transactions for related operations.
+
+Never use separate hardcoded sample data arrays for different pages.
+
+Use database-backed APIs everywhere.
+
+Do not show fake statistics or fake success messages.
+
+==================================================
+12. BACKEND API ROUTES
+==================================================
+
+AUTHENTICATION:
+
+POST /api/auth/register
+POST /api/auth/login
+POST /api/auth/logout
+GET /api/auth/me
+
+DASHBOARD:
+
+GET /api/dashboard/summary
+GET /api/dashboard/sales-overview
+GET /api/dashboard/low-stock
+GET /api/dashboard/recent-transactions
+
+CUSTOMERS:
+
+GET /api/customers
+POST /api/customers
+GET /api/customers/:id
+PUT /api/customers/:id
+DELETE /api/customers/:id
+POST /api/customers/:id/payments
+
+INVENTORY:
+
+GET /api/products
+POST /api/products
+GET /api/products/:id
+PUT /api/products/:id
+DELETE /api/products/:id
+POST /api/products/:id/stock
+
+SALES:
+
+GET /api/sales
+POST /api/sales
+GET /api/sales/:id
+
+EXPENSES:
+
+GET /api/expenses
+POST /api/expenses
+
+REPORTS:
+
+GET /api/reports/sales
+GET /api/reports/expenses
+GET /api/reports/profit
+GET /api/reports/products
+
+VOICE:
+
+POST /api/voice/command
+GET /api/voice/activity
+
+SETTINGS:
+
+GET /api/settings
+PUT /api/settings
+PUT /api/settings/profile
+PUT /api/settings/business
+PUT /api/settings/assistant
+PUT /api/settings/security
+
+NOTIFICATIONS:
+
+GET /api/notifications
+PUT /api/notifications/:id/read
+
+Protect all business-related APIs using authentication and business ownership checks.
+
+==================================================
+13. FUNCTIONALITY AND NAVIGATION
+==================================================
+
+All five main pages must be connected through the same sidebar.
+
+Navigation:
+
+Dashboard → dashboard.html
+Voice Assistant → voice-assistant.html
+Customers → customers.html
+Inventory → inventory.html
+Sales & Reports → sales.html
+
+Settings → settings.html
+
+Vendor Store can be included as a navigation entry, but do not create a fake working marketplace if its functionality is not implemented.
+
+Ensure:
+- Navigation works.
+- Search works.
+- Forms work.
+- Tables refresh after updates.
+- Charts refresh after database updates.
+- Notifications work.
+- Profile dropdown works.
+- Login works.
+- Logout works.
+
+The user must not need to refresh the entire application manually to see successful updates.
+
+Use API refreshes or appropriate shared state updates after operations.
+
+==================================================
+14. DOCKER AND GITHUB SUBMISSION
+==================================================
+
+The application must be ready for public GitHub submission.
+
+Create:
+
+- Dockerfile
+- docker-compose.yml
+- .env.example
+- .gitignore
+- README.md
+
+REQUIREMENTS:
+
+The application must start using:
+
+docker compose up --build
+
+Expose port 3000.
+
+The application must display the actual urVoice login or dashboard page, not a default Express server page.
+
+Persist SQLite database data using a Docker volume.
+
+The application must run without:
+- External AI API keys
+- A mandatory .env file
+- Manually entering sample database records
+
+Provide clear setup instructions in README.md.
+
+Never commit real passwords, API keys or secrets.
+
+==================================================
+15. FINAL TESTING
+==================================================
+
+Test the entire application before completing it.
+
+AUTHENTICATION:
+- Register a new business.
+- Log in.
+- Change assistant name.
+- Verify the name on all pages.
+- Log out.
+
+DASHBOARD:
+- Check actual sales.
+- Check expenses.
+- Check customer credit.
+- Check inventory totals.
+
+VOICE:
+- Recognise speech.
+- Display recognised words.
+- Execute customer commands.
+- Execute inventory commands.
+- Execute sales commands.
+- Fetch actual database information.
+- Work without an external API key.
+
+CUSTOMERS:
+- Add customer.
+- Edit customer.
+- Record repayment.
+- Verify outstanding balance.
+
+INVENTORY:
+- Add product.
+- Update stock.
+- Update price.
+- Restock product.
+- Verify low-stock alerts.
+
+SALES:
+- Record sale.
+- Record expense.
+- Verify inventory reduction.
+- Verify sales statistics.
+- Generate reports.
+- Export reports.
+
+SETTINGS:
+- Update business profile.
+- Update assistant name.
+- Change password.
+- Change voice preferences.
+- Save notification preferences.
+
+SYSTEM:
+- Verify data consistency across all pages.
+- Verify business data isolation.
+- Restart Docker and verify database persistence.
+- Verify the application starts successfully without API keys.
+
+==================================================
+16. STRICT DEVELOPMENT INSTRUCTIONS
+==================================================
+
+1. Build a fully working full-stack application, not just static HTML designs.
+2. Follow all five uploaded screenshots closely.
+3. The JARVIS screenshot defines the master theme.
+4. Keep the same sidebar and top navigation on all pages.
+5. Do not redesign the screenshots unnecessarily.
+6. Do not remove important components from the reference layouts.
+7. Do not create fake buttons.
+8. Every interactive element must work.
+9. Use one common database.
+10. Do not hardcode business statistics.
+11. Do not create disconnected sample data.
+12. Do not create a Demo Mode or Sample Data banner.
+13. Make the voice assistant genuinely functional.
+14. Use the same backend APIs for voice and manual operations.
+15. Support custom assistant names.
+16. Support multiple business accounts securely.
+17. Make the application responsive.
+18. Use reusable CSS and JavaScript.
+19. Do not expose API keys.
+20. Do not claim successful operations unless the database confirms them.
+21. Test all five pages together, not independently.
+22. Do not stop after generating the frontend. Complete the backend, database and Docker configuration.
+
+FINAL EXPECTED RESULT:
+
+A professional, fully functional urVoice application with:
+
+- One login and registration system.
+- Five main business management pages.
+- One additional Settings page.
+- One shared database.
+- One shared backend.
+- A personalised AI voice assistant.
+- Consistent business information everywhere.
+- A unified dark-green and light-green UI theme.
+- Working Docker configuration.
+- A public-GitHub-ready project.
+
+The application must look like the uploaded reference designs and function as one integrated business management system.
