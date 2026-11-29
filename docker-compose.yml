@@ -1,0 +1,15 @@
+services:
+  urvoice:
+    build: .
+    ports:
+      - "3000:3000"
+    environment:
+      PORT: 3000
+      SESSION_SECRET: ${SESSION_SECRET:-urvoice-local-session-secret}
+      DATABASE_PATH: /app/data/urvoice.db
+    volumes:
+      - urvoice-data:/app/data
+    restart: unless-stopped
+
+volumes:
+  urvoice-data:
