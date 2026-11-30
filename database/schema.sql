@@ -88,15 +88,32 @@ CREATE TABLE IF NOT EXISTS inventory_logs (
   details TEXT NOT NULL,
   created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
 );
+CREATE TABLE IF NOT EXISTS notifications (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  business_id INTEGER NOT NULL REFERENCES businesses(id) ON DELETE CASCADE,
+  type TEXT NOT NULL,
+  message TEXT NOT NULL,
+  read_at TEXT,
+  created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
+);
+CREATE TABLE IF NOT EXISTS app_sessions (
+  sid TEXT PRIMARY KEY,
+  session_json TEXT NOT NULL,
+  expires_at INTEGER NOT NULL
+);
 CREATE TABLE IF NOT EXISTS settings (
   business_id INTEGER PRIMARY KEY REFERENCES businesses(id) ON DELETE CASCADE,
   assistant_language TEXT NOT NULL DEFAULT 'en-IN',
   voice_output INTEGER NOT NULL DEFAULT 1,
   speech_speed REAL NOT NULL DEFAULT 1,
   low_stock_alerts INTEGER NOT NULL DEFAULT 1,
-  customer_alerts INTEGER NOT NULL DEFAULT 1
+  customer_alerts INTEGER NOT NULL DEFAULT 1,
+  appearance TEXT NOT NULL DEFAULT 'light',
+  default_low_stock_threshold INTEGER NOT NULL DEFAULT 5
 );
 CREATE INDEX IF NOT EXISTS idx_customers_business ON customers(business_id);
 CREATE INDEX IF NOT EXISTS idx_products_business ON products(business_id);
 CREATE INDEX IF NOT EXISTS idx_sales_business_date ON sales(business_id, created_at);
 CREATE INDEX IF NOT EXISTS idx_expenses_business_date ON expenses(business_id, created_at);
+CREATE INDEX IF NOT EXISTS idx_notifications_business_read ON notifications(business_id, read_at, created_at);
+CREATE INDEX IF NOT EXISTS idx_app_sessions_expiration ON app_sessions(expires_at);
